@@ -17,7 +17,8 @@
   "modules-center": [
     // "wlr/taskbar",
     // "wlr/workspaces",
-    "clock",
+    // "wayfire/window",
+    "clock"
   ],
   "modules-right": [
     "tray",
@@ -30,6 +31,7 @@
   // Modules configuration
   "wlr/taskbar": {
     "format": "{icon}",
+    "max-length": 40,
     "icon-size": 36,
     "icon-theme": "Tela",
     "tooltip-format": "{title}|{app_id}",
@@ -281,5 +283,9 @@
         "tooltip-icon-size": 24,
       },
     ],
+  },
+  "wayfire/window": {
+    "format": "{}",
+    "swap-icon-label": false,
   },
 }
