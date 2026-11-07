@@ -1,6 +1,6 @@
 #!/bin/bash
 
-sdir="$HOME"/themes
+sdir="$HOME"/myWS/themes
 
 log() {
   echo -e "\033[0;32m$1\033[0m"
@@ -35,6 +35,15 @@ uninstall() {
   log 'uninstalling Orchis-kde'
   rm -rfv "$HOME"/.local/share/plasma/look-and-feel/com.github.vinceliuice.Orchis*
   uninstall_kde Orchis
+
+  log 'uninstalling MacTahoe-kde'
+  rm -rfv "$HOME"/.local/share/plasma/look-and-feel/com.github.vinceliuice.MacTahoe*
+  rm -rfv "$HOME"/.local/share/plasma/layout-templates/org.github.desktop.MacOSDock
+  rm -rfv "$HOME"/.local/share/plasma/layout-templates/org.github.desktop.MacOSPanel
+  uninstall_kde MacTahoe
+
+  log 'uninstalling MacTahoe-gtk-theme'
+  rm -rfv ~/.themes/MacTahoe*
 }
 
 uninstall_kde() {
@@ -85,7 +94,7 @@ install() {
   # ./install.sh
   # cp -r ./Kvantum/* "$HOME"/.config/Kvantum/
   # cd "$sdir" || exit
-
+  #
   # log 'installing Layan-gtk-theme...'
   # cd ./Layan-gtk-theme || exit
   # ./install.sh -l
@@ -96,7 +105,7 @@ install() {
   # pacman -Qi sassc || sudo pacman -S --asdeps sassc
   # ./install.sh -t pink -s compact -i endeavouros --tweaks noborder
   # cd "$sdir" || exit
-
+  #
   # log 'installing Win11OS-kde...'
   # cd ./Win11OS-kde || exit
   # ./install.sh
@@ -110,6 +119,16 @@ install() {
 
   log 'installing Orchis-kde...'
   cd ./Orchis-kde || exit
+  ./install.sh
+  cd "$sdir" || exit
+
+  log 'installing MacTahoe-gtk-theme...'
+  cd ./MacTahoe-gtk-theme || exit
+  ./install.sh -l
+  cd "$sdir" || exit
+
+  log 'installing MacTahoe-kde...'
+  cd ./MacTahoe-kde || exit
   ./install.sh
   cd "$sdir" || exit
 }

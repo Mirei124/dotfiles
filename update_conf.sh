@@ -23,14 +23,14 @@ function add() {
 	cp $HOME/.zshrc $dest/zshrc
 	cp $HOME/.zshenv $dest/zshenv
 
-	# mkdir -p $dest/myScript/careEye
-	# cp $HOME/myScript/careEye/care_eye.py $dest/myScript/careEye/
-	# cp $HOME/myScript/careEye/start_care_eye.sh $dest/myScript/careEye/
-	mkdir -p $dest/myScript/
-	cp $HOME/myScript/{archlive.sh,brightness_powerdevil.sh,desktop.sh,dst.sh,gtk_dpi_setting.sh,mirror_speed.py,sd-boot-config.py} $dest/myScript/
+	# mkdir -p $dest/myWS/careEye
+	# cp $HOME/myWS/careEye/care_eye.py $dest/myWS/careEye/
+	# cp $HOME/myWS/careEye/start_care_eye.sh $dest/myWS/careEye/
+	# mkdir -p $dest/myWS/
+	# cp $HOME/myWS/{archlive.sh,brightness_powerdevil.sh,desktop.sh,dst.sh,gtk_dpi_setting.sh,mirror_speed.py,sd-boot-config.py} $dest/myWS/
 
 	mkdir -p $dest/themes
-	cp $HOME/themes/themes.sh $dest/themes/
+	cp $HOME/myWS/themes/themes.sh $dest/themes/
 
 	mkdir -p $dest/config/bspwm
 	cp -r $HOME/.config/bspwm $dest/config/

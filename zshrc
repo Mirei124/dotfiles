@@ -39,6 +39,7 @@ zinit wait lucid light-mode for \
   OMZ::lib/theme-and-appearance.zsh \
   OMZ::plugins/colored-man-pages \
   OMZ::plugins/common-aliases \
+  OMZ::plugins/dotenv \
   OMZ::plugins/git
 
 zinit light zdharma-continuum/zinit-annex-patch-dl
@@ -95,22 +96,28 @@ alias ssh='TERM=xterm-256color ssh'
 alias wpre='export WINEPREFIX=$(pwd)/wine_root && echo \$WINEPREFIX=${WINEPREFIX}'
 alias curlt='curl -w "\nnslookup: %{time_namelookup}\nconnect:  %{time_connect}\ntotal:    %{time_total}\nspeed:    %{speed_download}\n" -H "User-Agent: yes-please/2000"'
 alias mtu='mount -ouid=1000,gid=1000'
-alias rdp='xfreerdp /network:lan /gfx:AVC420 +gfx-progressive /video /size:1728x972 /dynamic-resolution +clipboard'
-alias rdps='xfreerdp /network:lan /gfx:AVC420 +gfx-progressive /video /size:1728x972 /dynamic-resolution +clipboard /sound:sys:pulse,format:1 /microphone:sys:pulse,format:1'
+alias rdp='xfreerdp /network:auto /gfx:AVC420 +gfx-progressive /video /size:1728x972 /dynamic-resolution +clipboard'
+alias rdps='xfreerdp /network:auto /gfx:AVC420 +gfx-progressive /video /size:1728x972 /dynamic-resolution +clipboard /sound:sys:pulse,format:1 /microphone:sys:pulse,format:1'
 # alias rdp='xfreerdp3 /network:lan /gfx:AVC420:on,progressive:on /video /f +clipboard'
 # alias rdps='xfreerdp3 /network:lan /gfx:AVC420:on,progressive:on /video /f +clipboard /sound:sys:pulse /mic:sys:pulse,format:1'
 alias daelog=$'journalctl -fu dae.service | sed -En \'s#.+<-> (.+) dialer=(.+) dscp.+#\\1\\t\\2#p\''
 alias ip='ip --color'
+alias s='smapview -f Pss'
+alias rufmt='ruff check --extend-select I --line-length 120'
 
 # set proxy
 alias vpn="export http_proxy=http://127.0.0.1:7890 && export https_proxy=http://127.0.0.1:7890 && export all_proxy=socks5://127.0.0.1:7890"
 alias vus="unset http_proxy https_proxy all_proxy"
-alias vst="~/myScript/proxy.sh"
-alias ved="~/myScript/proxy.sh ed"
+alias vst="~/myWS/proxy.sh"
+alias ved="~/myWS/proxy.sh ed"
 
 alias pas='expac -HM "%011m\t%-20n\t%10d" $(comm -23 <(pacman -Qqe | sort) <(expac -l n %E base | sort -u)) | sort -n | tail -n 40'
 # alias pad="expac --timefmt='%Y-%m-%d %T' '%l\t%n' | sort | tail -n 40"
 alias pad=$'expac --timefmt=\'%Y-%m-%d %T\' \'%w\t%l\t%n\' | grep ^e | cut -f2- | sort | fzf --tac --preview=\'a={};expac -HM "Name     : %n\nDesc     : %d\nGroups   : %G\nIns Size : %m\nRequi By : %N" ${a:20}\' --bind=\'enter:execute(a={};pacman -Qi ${a:20}|less),ctrl-/:execute(a={};sudo pacman -Rns ${a:20}||read)\''
+alias eup=$'checkupdates --nocolor | cut -d\' \' -f1 | xargs expac \'%n:%N:%w\' | grep ::exp | cut -d\':\' -f1 | fzf --tac --preview=\'a={};expac -HM "Name     : %n\nDesc     : %d\nGroups   : %G\nIns Size : %m" ${a}\' --bind=\'ctrl-/:execute(a={};sudo pacman -Rns ${a}||read)\''
+alias hfmr='export HF_ENDPOINT=https://hf-mirror.com'
+alias hfof='export TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_HUB_OFFLINE=1'
+alias hfofu='unset HF_ENDPOINT TRANSFORMERS_OFFLINE HF_DATASETS_OFFLINE HF_HUB_OFFLINE'
 
 uzp() {
   unzip -O gbk "$1" -d "${1%.zip}"
@@ -145,7 +152,7 @@ makepkg() {
     --symlink usr/bin /bin --symlink usr/bin /sbin --symlink usr/lib /lib --symlink usr/lib /lib64
     --ro-bind /var/lib/pacman /var/lib/pacman --bind ~/.makepkg ~
     --bind ~/.ccache ~/.ccache --bind ~/.cache ~/.cache
-    --ro-bind ~/myScript ~/myScript
+    --ro-bind ~/myWS ~/myWS
     --ro-bind ~/.config/modprobed.db ~/.config/modprobed.db
     --bind ~/.rustup ~/.rustup
     # --ro-bind /run/dbus/system_bus_socket /run/dbus/system_bus_socket
@@ -251,9 +258,12 @@ aur() {
   git clone --single-branch https://github.com/archlinux/aur.git --branch=$1 $1
 }
 
+nv () {
+  nvidia-smi --query-gpu index,memory.free,memory.total --format noheader | awk -F' ' '{ printf "GPU %s Free %.1f GB, %.1f %%\n", $1, $2/1024, $2/$4*100 }' | sort -nk4
+}
+
 ################################################################################
 
-# source /opt/miniconda/etc/profile.d/conda.sh
 
 condaInit() {
 # >>> mamba initialize >>>
@@ -268,7 +278,6 @@ else
 fi
 unset __mamba_setup
 # <<< mamba initialize <<<
-micromamba activate mmseg
 alias conda=micromamba
 }
 

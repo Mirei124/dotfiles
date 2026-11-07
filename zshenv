@@ -5,20 +5,20 @@ export QT_IM_MODULE=fcitx
 export SDL_IM_MODULE=fcitx
 export GLFW_IM_MODULE=ibus
 
-# Qt 6.7
-# export QT_IM_MODULES="wayland;fcitx;ibus"
-
 if [ "$XDG_SESSION_TYPE" = 'wayland' ]; then
+  export QT_IM_MODULES='wayland;fcitx'
   unset GTK_IM_MODULE
 
   if [ "$XDG_CURRENT_DESKTOP" = 'KDE' ]; then
     unset QT_IM_MODULE
+    unset SDL_IM_MODULE
   fi
 fi
 
 # wm #######################################################
 if [ "$XDG_CURRENT_DESKTOP" != 'KDE' ]; then
-  export QT_QPA_PLATFORMTHEME=qt5ct
+  export QT_QPA_PLATFORMTHEME=qt6ct
+  export QT_QPA_PLATFORMTHEME_QT6=qt6ct
   export _JAVA_AWT_WM_NONREPARENTING=1
 fi
 
@@ -50,6 +50,10 @@ export VDPAU_DRIVER=radeonsi
 # android
 export ANDROID_HOME=~/Android/Sdk
 
+# flutter
+export PUB_HOSTED_URL="https://pub.flutter-io.cn"
+export FLUTTER_STORAGE_BASE_URL="https://storage.flutter-io.cn"
+
 # golang
 export GOPATH=~/.cache/go
 
@@ -57,10 +61,12 @@ export GOPATH=~/.cache/go
 export JAVA_HOME=/usr/lib/jvm/default
 
 # npm
-export npm_config_prefix=~/.node_modules
+export npm_config_prefix=~/.local
 
 # python
 export MAMBA_ROOT_PREFIX=~/.conda
+
+# api ######################################################
 
 # path #####################################################
 dirs=(
@@ -68,7 +74,7 @@ dirs=(
   ~/.cargo/bin
   ~/.local/bin
   ~/.local/share/JetBrains/Toolbox/scripts
-  ~/.node_modules/bin
+  ~/.local/share/pnpm/bin
 )
 typeset -U path
 for d in "${dirs[@]}"; do

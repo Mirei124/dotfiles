@@ -14,12 +14,13 @@ class Entry:
 
     param_list = [
         # kernel parameters
-        "resume=UUID=418b17ce-c6d3-4701-85f5-0191a7fb10e9",
+        "resume=UUID=7bf8881e-deea-45dd-98c8-c57c231c4de1",
         "loglevel=5",
         # "audit=0",
         # "nowatchdog",
         # "modprobe.blacklist=sp5100_tco",
         "nvidia_drm.modeset=1",
+        "NVreg_UseKernelSuspendNotifiers=1",
         # "nvidia.NVreg_EnableGpuFirmware=0",
         # "amd_pstate=passive",
         # "zswap.enabled=1",
