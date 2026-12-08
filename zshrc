@@ -258,12 +258,17 @@ aur() {
   git clone --single-branch https://github.com/archlinux/aur.git --branch=$1 $1
 }
 
-nv () {
+nv() {
   nvidia-smi --query-gpu index,memory.free,memory.total --format noheader | awk -F' ' '{ printf "GPU %s Free %.1f GB, %.1f %%\n", $1, $2/1024, $2/$4*100 }' | sort -nk4
 }
 
-################################################################################
+k() {
+cmd=$'ps -eo user,pid,rss,%cpu,cmd --sort=-%cpu |grep -v \'[[]\' | awk \'NR==1 {printf "%-8s %8s %10s %8s %-8s\\n", $1, $2, $3, $4, $5; next} {cmd=$5; for (i=6;i<=NF;i++) cmd=cmd " " $i; printf "%-8s %8d %8d M %8.1f %s\\n", $1, $2, $3/1024, $4, cmd}\''
 
+eval "$cmd" | fzf --header-lines=1 --header 'CTRL-K: kill | CTRL-R: reload' --multi --bind "ctrl-k:execute( kill -TERM {+2} )+reload( sleep 0.3; $cmd )" --bind "ctrl-r:reload( $cmd )"
+}
+
+################################################################################
 
 condaInit() {
 # >>> mamba initialize >>>
